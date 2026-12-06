@@ -1,0 +1,12 @@
+{
+  "name": "civilizacao365-gadget",
+  "version": "1.0.0",
+  "description": "Civilização 365 — janela sem bordas e transparente (gadget)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "latest"
+  }
+}

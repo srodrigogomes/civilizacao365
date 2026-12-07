@@ -20,15 +20,21 @@ A história é publicada em blocos, conforme o ano avança.
 
 | Era | Dias | Situação |
 |---|---|---|
-| 1. Primórdios | 1 a 45 | Pronta: vegetação, animais, primeiros humanos |
-| 2. Era Primitiva | 46 a 100 | Primeira versão: fogo, abrigos |
-| 3. Primeiras Civilizações | 101 a 165 | Primeira versão: casas, plantações, caminhos |
-| 4. Era Medieval | 166 a 220 | Primeira versão: torres, castelo, muralhas, barcos |
-| 5. Era Industrial | 221 a 275 | Primeira versão: fábricas, fumaça, postes |
-| 6. Era Tecnológica | 276 a 330 | Primeira versão: arranha-céus, domos, robôs, veículos voadores |
-| 7. Era do Colapso | 331 a 365 | Primeira versão: ruínas, tempestades, o mar sobe, final |
+| Era Glacial | 1 a 31 | Primeira versão: neve, nevascas, gelo no mar, mamutes, primeiros humanos |
+| Degelo e Despertar | 32 a 61 | Primeira versão: neve derrete, vegetação cresce, peixes |
+| Era dos Gigantes | 62 a 90 | A fazer: dinossauros, vulcão, chuva de meteoros |
+| A Grande Extinção | 91 a 120 | A fazer: impacto, incêndios, cinzas, recuperação |
+| Ascensão dos Mamíferos | 121 a 151 | A fazer |
+| Primeiros Humanos | 152 a 181 | A fazer |
+| Nascimento da Civilização | 182 a 212 | Versão provisória: aldeias e plantações |
+| Impérios e Descobertas | 213 a 244 | Versão provisória: torres, castelo, muralhas |
+| Era Medieval | 245 a 274 | Versão provisória: barcos, mercados |
+| Revoluções e Industrialização | 275 a 305 | Versão provisória: fábricas, fumaça, postes |
+| Mundo Moderno | 306 a 335 | A fazer: guerras mundiais, espaço, internet |
+| Futuro e Guerra dos Robôs | 336 a 364 | Versão provisória: arranha-céus, robôs, veículos voadores, ruínas |
+| O Fim | 365 | Versão provisória |
 
-Todas as eras têm uma primeira versão, com modelos simples que serão refinados.
+O calendário segue o arquivo de 365 acontecimentos, um por dia. Cada mês é publicado antes de começar. Hoje os eventos escritos no app vão do dia 1 ao 61.
 
 ## Usar no navegador
 

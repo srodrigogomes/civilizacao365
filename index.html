@@ -43,8 +43,8 @@ body:not(.tx) .c{display:none!important}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 let FM;const EL=/Electron/.test(navigator.userAgent);const START=Date.UTC(2027,0,1),DAY=864e5,N=365,BUILT=365;
-const ERAS=[[1,45,'Primórdios'],[46,100,'Era Primitiva'],[101,165,'Primeiras Civilizações'],[166,220,'Era Medieval'],[221,275,'Era Industrial'],[276,330,'Era Tecnológica'],[331,365,'Era do Colapso']];
-const EVENTS=[[3,'As primeiras mudas brotam nas planícies.'],[6,'Pequenos animais surgem entre as árvores.'],[9,'Aves chegam à ilha.'],[15,'Peixes povoam o lago e a costa.'],[22,'As florestas começam a se espalhar.'],[30,'As primeiras flores cobrem os campos.'],[38,'Os primeiros seres humanos surgem na praia.'],[52,'Os humanos descobrem o fogo.'],[58,'Os primeiros abrigos são erguidos.'],[92,'Surgem as primeiras ferramentas de pedra.'],[106,'A primeira plantação é semeada.'],[115,'A primeira aldeia é fundada.'],[142,'Caminhos ligam as casas da aldeia.'],[172,'A primeira torre de vigia é erguida.'],[180,'Começa a construção do primeiro castelo.'],[195,'Muralhas cercam a cidade.'],[207,'A primeira embarcação zarpa da ilha.'],[226,'A primeira fábrica é construída.'],[236,'A humanidade descobre a eletricidade.'],[252,'A fumaça das fábricas escurece o céu.'],[262,'Postes iluminam as ruas à noite.'],[282,'Surgem os primeiros arranha-céus.'],[292,'As primeiras máquinas autônomas são criadas.'],[305,'Veículos voadores cruzam a cidade.'],[320,'A primeira cidade futurista é inaugurada.'],[333,'Início do colapso: falhas tecnológicas.'],[342,'Tempestades extremas atingem a ilha.'],[352,'A população desaparece das cidades.'],[360,'O mar começa a subir.'],[365,'Fim: a civilização se despede da ilha.']];
+const ERAS=[[1, 31, 'Era Glacial'], [32, 61, 'Degelo e Despertar'], [62, 90, 'Era dos Gigantes'], [91, 120, 'A Grande Extinção'], [121, 151, 'Ascensão dos Mamíferos'], [152, 181, 'Primeiros Humanos'], [182, 212, 'Nascimento da Civilização'], [213, 244, 'Impérios e Descobertas'], [245, 274, 'Era Medieval'], [275, 305, 'Revoluções e Industrialização'], [306, 335, 'Mundo Moderno'], [336, 364, 'Futuro e Guerra dos Robôs'], [365, 365, 'O Fim']];
+const EVENTS_OLD=[[3,'As primeiras mudas brotam nas planícies.'],[6,'Pequenos animais surgem entre as árvores.'],[9,'Aves chegam à ilha.'],[15,'Peixes povoam o lago e a costa.'],[22,'As florestas começam a se espalhar.'],[30,'As primeiras flores cobrem os campos.'],[38,'Os primeiros seres humanos surgem na praia.'],[52,'Os humanos descobrem o fogo.'],[58,'Os primeiros abrigos são erguidos.'],[92,'Surgem as primeiras ferramentas de pedra.'],[106,'A primeira plantação é semeada.'],[115,'A primeira aldeia é fundada.'],[142,'Caminhos ligam as casas da aldeia.'],[172,'A primeira torre de vigia é erguida.'],[180,'Começa a construção do primeiro castelo.'],[195,'Muralhas cercam a cidade.'],[207,'A primeira embarcação zarpa da ilha.'],[226,'A primeira fábrica é construída.'],[236,'A humanidade descobre a eletricidade.'],[252,'A fumaça das fábricas escurece o céu.'],[262,'Postes iluminam as ruas à noite.'],[282,'Surgem os primeiros arranha-céus.'],[292,'As primeiras máquinas autônomas são criadas.'],[305,'Veículos voadores cruzam a cidade.'],[320,'A primeira cidade futurista é inaugurada.'],[333,'Início do colapso: falhas tecnológicas.'],[342,'Tempestades extremas atingem a ilha.'],[352,'A população desaparece das cidades.'],[360,'O mar começa a subir.'],[365,'Fim: a civilização se despede da ilha.']];
 const $=id=>document.getElementById(id);
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const rnd=mul(2027365);
@@ -60,21 +60,21 @@ const sv=load('c365-teste');if(sv&&sv.d)devDay=sv.d;
 if(mode==='official'){const o=load('c365-oficial');if(o&&raw0-o.last>=2){toastMsg='Você ficou '+(raw0-o.last)+' dias fora. O mundo seguiu sem você.';setTimeout(()=>{toastMsg=''},14000)}}
 
 /* terreno */
-function H(x,z){const a=Math.atan2(z,x),r=Math.hypot(x,z),R=17+3*Math.sin(a*3+1)+2*Math.sin(a*5+2)+1.2*Math.sin(a*7+.5),t=1-r/R;
-let h=t<0?-Math.min(2.4,-t*5):Math.pow(t,.75)*3;
+const ISL=[[-25,10,7],[20,-22,8],[-12,-27,6.5],[27,12,6]];function H(x,z){const a=Math.atan2(z,x),r=Math.hypot(x,z),R=17+3*Math.sin(a*3+1)+2*Math.sin(a*5+2)+1.2*Math.sin(a*7+.5),t=1-r/R;
+let h=t<0?Math.max(-Math.min(2.4,-t*5),-1.1-1.3*S(26,34,r)):Math.pow(t,.75)*3;for(const q of ISL)h+=3.6*Math.exp(-((x-q[0])**2+(z-q[1])**2)/(q[2]*q[2]*.5));
 if(t>0)h+=5.5*Math.exp(-((x+6)**2+(z+6)**2)/28)-3.4*Math.exp(-((x-6)**2+(z-5)**2)/12)+.3*Math.sin(x*.6)*Math.cos(z*.5)*Math.min(1,t*3);if(t>0&&h>.9){const q=h/1.6,f=Math.floor(q);h=(f+S(.55,.85,q-f))*1.6}return h}
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;document.body.prepend(renderer.domElement);
 const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-50,50,40,-40,.1,500);
-cam.position.set(50,42,50);cam.lookAt(0,0,0);let zoom=1.3;
+cam.position.set(50,42,50);cam.lookAt(0,0,0);let zoom=.95;
 function fit(){const w=innerWidth,h=innerHeight,a=w/h;let hx,hy;if(a>=1.46){hy=26;hx=26*a}else{hx=38;hy=38/a}
 cam.left=-hx;cam.right=hx;cam.top=hy;cam.bottom=-hy;cam.zoom=zoom;cam.updateProjectionMatrix();renderer.setSize(w,h)}
 addEventListener('resize',fit);addEventListener('wheel',e=>{zoom=Math.min(2.6,Math.max(.8,zoom*(e.deltaY<0?1.08:.93)));fit()},{passive:true});fit();
 const GM=(()=>{const t=new THREE.DataTexture(new Uint8Array([60,120,200,255]),4,1,THREE.LuminanceFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t})();
 const M=(c,o={})=>{const {roughness,metalness,flatShading,...r}=o;const m=new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:GM},r));m.flatShading=flatShading!==false;return m};
-const ST=[[-2.4,0x108f9a],[-.9,0x28a0aa],[-.15,0x7fcdc0],[0,0xdcc68a],[.55,0xd2b878],[.85,0x6fae35],[2.4,0x58952c],[4.5,0x468426],[7,0x4f9230]].map(s=>[s[0],new THREE.Color(s[1])]);
+const ST=[[-2.4,0x108f9a],[-1.5,0x7e8f6a],[-1.1,0xb9a56e],[0,0xdcc68a],[.55,0xd2b878],[.85,0x6fae35],[2.4,0x58952c],[4.5,0x468426],[7,0x4f9230]].map(s=>[s[0],new THREE.Color(s[1])]);
 const tmp=new THREE.Color();
-const tg=new THREE.PlaneGeometry(64,64,120,120);tg.rotateX(-Math.PI/2);
+const tg=new THREE.PlaneGeometry(84,84,150,150);tg.rotateX(-Math.PI/2);
 {const P=tg.attributes.position,C=new Float32Array(P.count*3);
 for(let i=0;i<P.count;i++){const h=H(P.getX(i),P.getZ(i));P.setY(i,h);let k=0;while(k<ST.length-2&&h>ST[k+1][0])k++;
 tmp.copy(ST[k][1]).lerp(ST[k+1][1],Math.min(1,Math.max(0,(h-ST[k][0])/(ST[k+1][0]-ST[k][0]))));const j=.93+.09*Math.sin(P.getX(i)*.33+1)*Math.cos(P.getZ(i)*.29)+rnd()*.06;C.set([tmp.r*j,tmp.g*j,tmp.b*j],i*3)}
@@ -95,7 +95,7 @@ moon.position.set(-30,40,-20);scene.add(hemi,sun,moon);
 /* árvores, flores, pedras (instanciadas) */
 const dm=new THREE.Object3D(),T=[];let tr=0;
 while(T.length<125&&tr++<9000){const x=(rnd()-.5)*50,z=(rnd()-.5)*50,h=H(x,z),f=.5+.5*Math.sin(x*.28+1)*Math.cos(z*.31-1);
-if(h>.75&&h<4.3&&rnd()<f*.9)T.push({x,y:h-.05,z,p:T.length<30?-9:1+Math.floor(Math.pow(rnd(),1.4)*40),k:.75+rnd()*.5,r:rnd()*6.28})}
+if(h>.75&&h<4.3&&rnd()<f*.9)T.push({x,y:h-.05,z,p:T.length<30?-200:1+Math.floor(Math.pow(rnd(),1.4)*40),k:.75+rnd()*.5,r:rnd()*6.28})}
 const trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.16,.22,1.3,6).translate(0,.65,0),M(0x6b4a2e),T.length),
 cA=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.25,1).scale(1,.85,1).translate(0,2.5,0),M(0xffffff),T.length),
 cB=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.85,1).translate(.5,3.4,.2),M(0xffffff),T.length);
@@ -113,7 +113,7 @@ const fc=[0xf4a6c0,0xffe066,0xffffff,0xb79cf0];FL.forEach((f,i)=>fl.setColorAt(i
 const rm=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1,0),M(0xb9a487),R.length);R.forEach((r,i)=>{dm.position.set(r[0],r[1]+r[3]*.2,r[2]);dm.scale.set(r[3],r[3]*.7,r[3]);dm.rotation.y=i;dm.updateMatrix();rm.setMatrixAt(i,dm.matrix)});rm.castShadow=rm.receiveShadow=true;scene.add(rm);
 const cave=new THREE.Mesh(new THREE.SphereGeometry(1,8,6,0,Math.PI*2,0,Math.PI/2),M(0x15110e));cave.scale.set(1.3,1,.8);cave.position.set(-2.4,H(-2.4,-2.8)-.3,-2.8);cave.rotation.y=Math.PI/4;scene.add(cave)}
 /* borda de pedra, arbustos, palmeiras, rio */
-{const rk=[];for(let a=0;a<6.283;a+=.07){for(let r=32;r>0;r-=.3){if(H(Math.cos(a)*r,Math.sin(a)*r)>.12){rk.push([Math.cos(a)*(r+.2),Math.sin(a)*(r+.2),a]);break}}}
+{const rk=[];for(let a=0;a<6.283;a+=.07){for(let r=42;r>0;r-=.3){if(H(Math.cos(a)*r,Math.sin(a)*r)>.12){rk.push([Math.cos(a)*(r+.2),Math.sin(a)*(r+.2),a]);break}}}
 const sm=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.35,.6),M(0xc9b48a),rk.length);rk.forEach((r,i)=>{dm.position.set(r[0],.02,r[1]);dm.rotation.set(0,Math.atan2(-Math.cos(r[2]),-Math.sin(r[2]))+(rnd()-.5)*.3,0);dm.scale.set(.8+rnd()*.7,1,1);dm.updateMatrix();sm.setMatrixAt(i,dm.matrix)});sm.castShadow=sm.receiveShadow=true;sm.frustumCulled=false;scene.add(sm);
 const fp=[],fu=[],fi=[],n=rk.length;for(let i=0;i<=n;i++){const r=rk[i%n],c=Math.cos(r[2]),s=Math.sin(r[2]);fp.push(r[0],.3,r[1],r[0]+c*1.1,.3,r[1]+s*1.1);fu.push(0,i*.3,1,i*.3);if(i<n){const k=i*2;fi.push(k,k+1,k+2,k+1,k+3,k+2)}}
 const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(fp,3));fg.setAttribute('uv',new THREE.Float32BufferAttribute(fu,2));fg.setIndex(fi);
@@ -133,14 +133,14 @@ const rv=new THREE.Mesh(rgm,new THREE.MeshStandardMaterial({map:riverTex,transpa
 const FFN=60,ffp=new Float32Array(FFN*3),ffb=[];for(let i=0;i<FFN;i++){const x=(rnd()-.5)*40,z=(rnd()-.5)*40,h=H(x,z);ffb.push([x,Math.max(h,.3)+.8+rnd()*1.2,z])}
 const ffg=new THREE.BufferGeometry();ffg.setAttribute('position',new THREE.BufferAttribute(ffp,3));
 const FF=new THREE.Points(ffg,new THREE.PointsMaterial({color:0xffe98a,size:4,sizeAttenuation:false,transparent:true,depthWrite:false}));FF.frustumCulled=false;scene.add(FF);
-const WD=[];tr=0;while(WD.length<80&&tr++<3000){const a=rnd()*6.283,r=14+rnd()*22,x=Math.cos(a)*r,z=Math.sin(a)*r;if(H(x,z)<-.9)WD.push({x,z,p:rnd()*6.28,s:.7+rnd()*.9,a:rnd()*3})}
+const WD=[];tr=0;while(WD.length<80&&tr++<3000){const a=rnd()*6.283,r=14+rnd()*22,x=Math.cos(a)*r,z=Math.sin(a)*r;if(H(x,z)<-.9)WD.push({x,z,h:H(x,z),p:rnd()*6.28,s:.7+rnd()*.9,a:rnd()*3})}
 const wdm=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,.12).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.5,depthWrite:false}),WD.length);wdm.frustumCulled=false;scene.add(wdm);
 let lastT=-1;
 function growth(df){lastT=df;
-T.forEach((t,i)=>{const a=df-t.p,s=a<0||clr(t.x,t.z,df)?0:(.12+.88*S(0,16,a))*t.k;dm.position.set(t.x,t.y,t.z);dm.rotation.set(Math.sin(tm*1.1+t.x*.3)*.025,t.r,Math.cos(tm*.9+t.z*.3)*.025);dm.scale.setScalar(Math.max(s,1e-4));dm.updateMatrix();trunk.setMatrixAt(i,dm.matrix);cA.setMatrixAt(i,dm.matrix);cB.setMatrixAt(i,dm.matrix);cC.setMatrixAt(i,dm.matrix)});
+T.forEach((t,i)=>{const a=df-t.p,s=a<0||clr(t.x,t.z,CVD)?0:(.12+.88*S(0,16,a))*t.k;dm.position.set(t.x,t.y,t.z);dm.rotation.set(Math.sin(tm*1.1+t.x*.3)*.025,t.r,Math.cos(tm*.9+t.z*.3)*.025);dm.scale.setScalar(Math.max(s,1e-4));dm.updateMatrix();trunk.setMatrixAt(i,dm.matrix);cA.setMatrixAt(i,dm.matrix);cB.setMatrixAt(i,dm.matrix);cC.setMatrixAt(i,dm.matrix)});
 trunk.instanceMatrix.needsUpdate=cA.instanceMatrix.needsUpdate=cB.instanceMatrix.needsUpdate=cC.instanceMatrix.needsUpdate=true;
 FL.forEach((f,i)=>{dm.position.set(f.x,f.y,f.z);dm.rotation.set(0,0,0);dm.scale.setScalar(Math.max(S(0,5,df-f.b),1e-4));dm.updateMatrix();fl.setMatrixAt(i,dm.matrix)});fl.instanceMatrix.needsUpdate=true;
-BU.forEach((b,i)=>{dm.position.set(b.x,b.y,b.z);dm.rotation.set(0,0,0);dm.scale.setScalar(Math.max(clr(b.x,b.z,df)?0:S(0,10,df-b.b)*b.k,1e-4));dm.updateMatrix();bu.setMatrixAt(i,dm.matrix)});bu.instanceMatrix.needsUpdate=true;
+BU.forEach((b,i)=>{dm.position.set(b.x,b.y,b.z);dm.rotation.set(0,0,0);dm.scale.setScalar(Math.max(clr(b.x,b.z,CVD)?0:S(0,10,df-b.b)*b.k,1e-4));dm.updateMatrix();bu.setMatrixAt(i,dm.matrix)});bu.instanceMatrix.needsUpdate=true;
 PA.forEach(p=>p.g.scale.setScalar(Math.max(S(0,10,df-p.b),1e-4)))}
 /* nuvens, chuva, estrelas */
 const cm=M(0xffffff,{transparent:true,opacity:.93,roughness:1}),CL=[];
@@ -186,7 +186,7 @@ for(let i=0;i<8;i++){const g=new THREE.Group(),w1=part(new THREE.BoxGeometry(.9,
 g.add(part(new THREE.ConeGeometry(.2,.8,5).rotateX(Math.PI/2),0xf2f2f2,0,0,0),w1,w2);g.userData={w1,w2,a:rnd()*6.28,R:8+rnd()*14,h:9+rnd()*5,v:(.18+rnd()*.12)*(i%2?1:-1),cx:(rnd()-.5)*8,cz:(rnd()-.5)*8};scene.add(g);birds.push(g)}
 for(let i=0;i<12;i++){const g=new THREE.Group(),lake=i<4;g.add(part(new THREE.SphereGeometry(.3,8,6),[0xff9a3c,0x5b8fd9,0xc9d6dd][i%3],0,0,0,[1.5,.6,.6]),part(new THREE.ConeGeometry(.2,.4,4).rotateZ(Math.PI/2),0xff9a3c,-.5,0,0));g.userData={a:rnd()*6.28,R:lake?1.4+rnd()*1.2:28+rnd()*5,v:(.25+rnd()*.2)*(i%2?1:-1),cx:lake?6:0,cz:lake?5:0};scene.add(g);fish.push(g)}
 /* ===== civilização: eras 2 a 7 ===== */
-const CV=new THREE.Group();scene.add(CV);let POP=6,PL=0,EL0=-1;
+const CV=new THREE.Group();scene.add(CV);let POP=6,PL=0,EL0=-1,CVD=0,SLv=0;
 const bx=(g,w,h,d,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;g.add(m);return m};
 const cn=(g,r,h,c,x,y,z,n=4,ry=.785)=>{const m=new THREE.Mesh(new THREE.ConeGeometry(r,h,n),M(c));m.position.set(x,y+h/2,z);m.rotation.y=ry;m.castShadow=true;g.add(m);return m};
 const cy=(g,r,h,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,10),M(c));m.position.set(x,y+h/2,z);m.castShadow=true;g.add(m);return m};
@@ -227,7 +227,7 @@ for(let i=0;i<6;i++){const g=new THREE.Group();g.add(part(new THREE.CylinderGeom
 for(let i=0;i<3;i++){const g=new THREE.Group();g.add(part(new THREE.BoxGeometry(1.6,.35,.6),0x6b4a2e,0,.1,0),part(new THREE.CylinderGeometry(.04,.04,1.6,5),0x4a3426,0,1,0),part(new THREE.BoxGeometry(1,1.1,.05),0xf5f1e6,0,1.1,0));g.userData={a:rnd()*6.28,R:27+i*2.5,v:.05+i*.012};CV.add(g);BT.push(g)}
 const GR=new THREE.Color(0x4d4a45),TC=[0,0x8a6a44,0xb5703a,0x8a2f2f,0x5a636b,0xe8eef2,0x6a655e];
 const fim=document.createElement('div');fim.className='c';fim.style.cssText='left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;opacity:0;pointer-events:none;font-size:15px;line-height:1.8';fim.innerHTML='<b style="font-size:26px;letter-spacing:.2em">FIM</b><br>Dia 365 — a civilização se despediu da ilha.';document.body.prepend(fim);
-function civ(df,dt,tm,night,day){
+function civ(df,dt,tm,night,day,dr){CVD=df;
 const er=df<46?0:df<101?1:df<166?2:df<221?3:df<276?4:df<331?5:6;
 if(er!==EL0){EL0=er;if(er>0)humans.forEach(p=>p.m.children[0].material.color.setHex(TC[er]))}
 POP=Math.round(df<165?(df<100?6+4*S(46,100,df):10+8*S(100,165,df)):df<331?18+6*S(165,330,df):24*(1-S(331,364,df)));
@@ -240,14 +240,31 @@ RM.color.setHex(er<3?0xb08a5a:er<4?0x9c9a92:er<5?0x4a4d52:er<6?0x3a4650:0x2d2d2f
 RB.forEach((r,i)=>r.update(dt,tm,false,df>=292+i*3&&df<352-i,RB.filter(q=>q.m.visible)));
 HV.forEach((g,i)=>{const u=g.userData,a=u.a+tm*u.v;g.visible=df>=300+i*3&&df<348;g.position.set(hub[0]+Math.cos(a)*u.R,hub[2]+u.h+Math.sin(tm*2+i)*.1,hub[1]+Math.sin(a)*u.R);g.rotation.y=-a});
 BT.forEach((g,i)=>{const u=g.userData,a=u.a+tm*u.v;g.visible=df>=207+i*6&&df<358;g.position.set(Math.cos(a)*u.R,.15+Math.sin(tm*1.5+i)*.08,Math.sin(a)*u.R);g.rotation.y=Math.atan2(-Math.cos(a),-Math.sin(a))});
-PL=Math.min(1,.5*S(226,270,df)*(1-.5*S(276,300,df))+.45*S(331,345,df)+.4*S(365,365.9,df));
+PL=Math.min(1,.5*S(226,270,df)*(1-.5*S(276,300,df))+.45*S(331,345,df)+.4*S(365,365.9,df)+.35*(1-S(18,36,dr)));
 const pl=S(226,275,df)*(1-.6*S(276,310,df))+.3*S(331,360,df);terrain.material.color.setRGB(1-.2*pl,1-.22*pl,1-.3*pl);
 const dry=S(331,362,df);[cA,cB,cC,bu].forEach(m=>m.material.color.setRGB(1,1-.2*dry,1-.55*dry));
-const F=S(365,365.95,df);water.position.y=-.02+F*2.3;fim.style.opacity=S(.75,.95,F)}
+const F=S(365,365.95,df);SLv=-1.35*S(150,340,dr);water.position.y=-.02+SLv+F*2.3;fim.style.opacity=S(.75,.95,F);
+snow(dr);const ic=1-S(24,38,dr);IC.forEach(o=>{o.m.visible=ic>.02;o.m.scale.setScalar(Math.max(ic,.01));o.m.position.set(o.x+Math.sin(tm*.15+o.p)*1.2,.1+Math.sin(tm*.9+o.p)*.1,o.z+Math.cos(tm*.12+o.p)*1.2)});
+SF.visible=dr<36;SF.material.opacity=.9*(1-S(24,36,dr));if(SF.visible){for(let i=0;i<SNN;i++){snp[i*3+1]-=dt*2.4;snp[i*3]+=Math.sin(tm+i)*dt*.4;if(snp[i*3+1]<0)snp[i*3+1]+=22}sng.attributes.position.needsUpdate=true}
+const sn=(1-S(26,40,dr))*.8;[cA,cB,cC,bu].forEach(m=>m.material.emissive.setRGB(.82*sn,.88*sn,sn));
+MM.forEach((a,i)=>a.update(dt,tm,false,dr>=10+i*.8&&dr<85-i*4,MM))}
+/* ===== era glacial, degelo, mamutes, calendário ===== */
+const RP=[[0, 0], [19, 46], [22, 52], [181, 100], [212, 165], [213, 166], [274, 220], [275, 221], [305, 275], [306, 276], [319, 282], [337, 292], [343, 300], [350, 331], [365, 365], [367, 367]];
+function R(d){for(let i=1;i<RP.length;i++)if(d<=RP[i][0]){const a=RP[i-1],b=RP[i];return a[1]+(b[1]-a[1])*(d-a[0])/(b[0]-a[0])}return d}
+const EVENTS=[[1, "O mundo começa completamente congelado. A ilha está coberta de neve e gelo."], [2, "Uma pequena nevasca começa a atravessar a ilha."], [3, "Surgem pequenos organismos sob o gelo."], [4, "Aparecem os primeiros microrganismos na água descongelada."], [5, "Pequenas algas começam a surgir em poças."], [6, "Aparecem os primeiros insetos resistentes ao frio."], [7, "Pequenos animais começam a explorar a superfície."], [8, "Surgem os primeiros roedores pré-históricos."], [9, "Aparecem pequenos répteis primitivos."], [10, "Uma família de mamutes aparece na região."], [11, "Os mamutes começam a procurar alimento."], [12, "Surgem tigres-dentes-de-sabre."], [13, "Aparecem grandes preguiças-gigantes."], [14, "Pequenos grupos de animais começam a ocupar diferentes regiões."], [15, "Uma tempestade de neve cobre parcialmente a ilha."], [16, "Os animais começam a procurar abrigos."], [17, "Surgem grandes aves pré-históricas."], [18, "Aparecem pequenos grupos de humanos primitivos."], [19, "Os humanos começam a observar os animais."], [20, "Surge o primeiro abrigo rudimentar."], [21, "Os humanos descobrem como manter uma fogueira."], [22, "Começam a utilizar pedras como ferramentas."], [23, "Os primeiros humanos começam a caçar pequenos animais."], [24, "Aparecem pinturas primitivas em uma pequena caverna."], [25, "O clima começa a apresentar sinais de aquecimento."], [26, "A neve começa a derreter em algumas regiões."], [27, "Pequenos rios surgem com o derretimento do gelo."], [28, "Os animais começam a migrar."], [29, "Uma grande área de gelo se rompe."], [30, "Os primeiros lagos aparecem na ilha."], [31, "A era glacial começa a chegar ao fim."], [32, "A neve desaparece de grandes áreas."], [33, "O solo começa a ficar exposto."], [34, "Pequenos musgos começam a crescer."], [35, "Surgem as primeiras plantas rasteiras."], [36, "Pequenos arbustos começam a ocupar a ilha."], [37, "Aparecem flores primitivas."], [38, "Insetos começam a polinizar as plantas."], [39, "Surgem os primeiros pequenos bosques."], [40, "A vegetação começa a atrair novos animais."], [41, "Aparecem herbívoros de pequeno porte."], [42, "Surgem novos predadores."], [43, "Os mamutes encontram áreas de alimentação."], [44, "Um grupo de animais começa a se reproduzir."], [45, "Pequenos riachos passam a atravessar a vegetação."], [46, "Aparecem anfíbios próximos à água."], [47, "Surgem peixes em lagos e rios."], [48, "Aves começam a construir ninhos."], [49, "Pequenos répteis aparecem nas margens."], [50, "A floresta começa a se expandir."], [51, "Surgem árvores primitivas."], [52, "Aparecem grandes samambaias."], [53, "Insetos gigantes começam a ocupar a vegetação."], [54, "Pequenos animais começam a construir tocas."], [55, "Surgem os primeiros ecossistemas mais complexos."], [56, "Os predadores começam a disputar território."], [57, "Uma seca temporária reduz o nível dos rios."], [58, "Uma chuva intensa recupera a vegetação."], [59, "A população de animais aumenta."], [60, "Surgem novos tipos de plantas."], [61, "A ilha fica predominantemente verde."]];
+const sg2=tg.clone();sg2.deleteAttribute('color');{const q=sg2.attributes.position;for(let i=0;i<q.count;i++)if(q.getY(i)>-.1)q.setY(i,q.getY(i)+.07)}
+const sp0=tg.attributes.position,VH=new Float32Array(sp0.count),IX=Array.from(tg.index.array);for(let i=0;i<sp0.count;i++)VH[i]=sp0.getY(i)+(rnd()-.5)*1.2;
+const SN=new THREE.Mesh(sg2,M(0xf3f8ff,{flatShading:false}));SN.receiveShadow=true;scene.add(SN);
+let snowKey=-9;function snow(dr){const m=.02+9*S(25,40,dr),key=Math.floor(m*5);SN.visible=m<8.6;if(key===snowKey)return;snowKey=key;const o=[];for(let i=0;i<IX.length;i+=3){const a=IX[i],b=IX[i+1],c=IX[i+2];if(VH[a]>m&&VH[b]>m&&VH[c]>m)o.push(a,b,c)}sg2.setIndex(o)}
+const IC=[];tr=0;while(IC.length<16&&tr++<400){const a=rnd()*6.28,r=14+rnd()*24,x=Math.cos(a)*r,z=Math.sin(a)*r;if(H(x,z)<-.95){const m=new THREE.Mesh(new THREE.BoxGeometry(1.8+rnd()*2.2,.45,1.5+rnd()*2),M(0xe4f4ff));m.position.set(x,.1,z);m.rotation.y=rnd()*3;m.castShadow=true;CV.add(m);IC.push({m,x,z,p:rnd()*6.28})}}
+const SNN=500,snp=new Float32Array(SNN*3);for(let i=0;i<SNN;i++)snp.set([(rnd()-.5)*60,rnd()*22,(rnd()-.5)*60],i*3);
+const sng=new THREE.BufferGeometry();sng.setAttribute('position',new THREE.BufferAttribute(snp,3));const SF=new THREE.Points(sng,new THREE.PointsMaterial({color:0xffffff,size:3.2,sizeAttenuation:false,transparent:true,depthWrite:false}));SF.frustumCulled=false;CV.add(SF);
+const mammoth=()=>{const g=new THREE.Group(),f=0x6b4630;g.add(part(new THREE.SphereGeometry(.8,10,8),f,0,1.1,0,[1.5,1,1]),part(new THREE.SphereGeometry(.5,8,6),f,1.15,1.3,0),part(new THREE.SphereGeometry(.55,8,6),0x5a3a28,.3,1.8,0,[1.2,.7,1]),part(new THREE.CylinderGeometry(.12,.08,.9,6),f,1.5,.9,0));[[.7,.35],[.7,-.35],[-.7,.35],[-.7,-.35]].forEach(p=>g.add(part(new THREE.CylinderGeometry(.18,.2,.8,6),0x4a3022,p[0],.4,p[1])));[-.22,.22].forEach(z=>{const t=part(new THREE.ConeGeometry(.07,.9,5),0xf2ead2,1.6,1,z);t.rotation.z=-1.1;g.add(t)});return g};
+const MM=[];for(let i=0;i<6;i++){const o=new THREE.Group(),m=mammoth();m.rotation.y=-1.5708;o.add(m);MM.push(new Agent(o,.6,'m'))}
 /* interface */
-function setHud(D,raw){const era=ERAS.find(e=>D>=e[0]&&D<=e[1])||ERAS[6];$('d').textContent='Dia '+D+' de '+N;
+function setHud(D,raw){const era=ERAS.find(e=>D>=e[0]&&D<=e[1])||ERAS[12];$('d').textContent='Dia '+D+' de '+N;
 $('dt').textContent=new Date(2027,0,D).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
-$('er').textContent=raw>N&&mode==='official'?'Civilização encerrada':era[2]+(D>BUILT?' (em construção)':'');$('pb').style.width=D/N*100+'%';
+$('er').textContent=raw>N&&mode==='official'?'Civilização encerrada':era[2]+(D>61?' (em construção)':'');$('pb').style.width=D/N*100+'%';
 const ev=EVENTS.filter(e=>e[0]<=D).slice(-3).reverse(),op=[1,.65,.4];let html=toastMsg?'<span>'+toastMsg+'</span>':'';
 ev.forEach((e,i)=>{html+='<span style="opacity:'+op[i]+'">Dia '+e[0]+' — '+e[1]+'</span>'});$('lg').innerHTML=html;
 $('nt').textContent=mode==='dev'?(raw0<1?'Mundo de teste. A civilização oficial começa em 01/01/2027, em '+(1-raw0)+' dias.':'Mundo de teste. O mundo oficial não foi alterado.'):'';
@@ -273,15 +290,15 @@ let raw,df,h;if(mode==='official'){raw=nowDay();const D0=Math.min(N,raw);h=realH
 const D=Math.min(N,Math.max(1,Math.floor(df)));
 const key=mode+D+toastMsg+(raw>N);if(key!==lastKey){lastKey=key;setHud(D,raw);if(mode==='official')save('c365-oficial',{last:raw})}
 const w=wth(D),ra=Math.max(w.rainy?S(w.s,w.s+1.5,h)*(1-S(w.e,w.e+1.5,h)):0,S(331,345,df)*(.55+.45*Math.sin(D*2.3+h*.5))),day=env(h,Math.max(ra,PL)),night=day<.12;
-if(now-lastG>33){lastG=now;growth(Math.min(df,BUILT+.99))}
+if(now-lastG>33){lastG=now;growth(df-26)}
 const wa=wp.array;for(let i=0;i<wp.count;i++){const x=wx[i*3],z=wx[i*3+2];const y=Math.sin(x*.5+tm*1.4)*.1+Math.cos(z*.45+tm*1.1)*.09+Math.sin((x+z)*.3+tm*.8)*.06;wa[i*3+1]=y;const k=1+y*.1;wc[i*3]=.0627*k;wc[i*3+1]=.5608*k;wc[i*3+2]=.6039*k}wp.needsUpdate=true;wg.attributes.color.needsUpdate=true;
 if(Math.floor(tm*30)%2===0)wg.computeVertexNormals();
-riverTex.offset.y-=dt*1.4;FF.material.opacity=(1-day)*(.55+.45*Math.sin(tm*3))*(ra>.5?0:1);for(let i=0;i<FFN;i++){const b=ffb[i];ffp[i*3]=b[0]+Math.sin(tm*.5+i)*.6;ffp[i*3+1]=b[1]+Math.sin(tm*.9+i*2)*.3;ffp[i*3+2]=b[2]+Math.cos(tm*.4+i)*.6}ffg.attributes.position.needsUpdate=true;if(FM)FM.opacity=.3+.1*Math.sin(tm*1.2);WD.forEach((w,i)=>{const k=Math.max(0,Math.sin(tm*.8+w.p));dm.position.set(w.x+Math.sin(tm*.3+w.p)*.5,.34,w.z);dm.rotation.set(0,w.a,0);dm.scale.set(w.s*k,1,1);dm.updateMatrix();wdm.setMatrixAt(i,dm.matrix)});wdm.instanceMatrix.needsUpdate=true;const cover=.4+ra*.6;CL.forEach((c,i)=>{c.position.x+=dt*(.7+ra*1.5);if(c.position.x>60)c.position.x=-60;c.visible=i<2+cover*5});
+riverTex.offset.y-=dt*1.4;FF.material.opacity=(1-day)*(.55+.45*Math.sin(tm*3))*(ra>.5?0:1);for(let i=0;i<FFN;i++){const b=ffb[i];ffp[i*3]=b[0]+Math.sin(tm*.5+i)*.6;ffp[i*3+1]=b[1]+Math.sin(tm*.9+i*2)*.3;ffp[i*3+2]=b[2]+Math.cos(tm*.4+i)*.6}ffg.attributes.position.needsUpdate=true;if(FM)FM.opacity=(.3+.1*Math.sin(tm*1.2))*(1-S(0,-1,SLv));WD.forEach((w,i)=>{const k=Math.max(0,Math.sin(tm*.8+w.p))*(w.h<SLv-.15?1:0);dm.position.set(w.x+Math.sin(tm*.3+w.p)*.5,.34+SLv,w.z);dm.rotation.set(0,w.a,0);dm.scale.set(w.s*k,1,1);dm.updateMatrix();wdm.setMatrixAt(i,dm.matrix)});wdm.instanceMatrix.needsUpdate=true;const cover=.4+ra*.6;CL.forEach((c,i)=>{c.position.x+=dt*(.7+ra*1.5);if(c.position.x>60)c.position.x=-60;c.visible=i<2+cover*5});
 rain.visible=ra>.02;rain.material.opacity=.5*ra;if(rain.visible){const a=rg.attributes.position.array;for(let i=0;i<RN;i++){const o=i*6;a[o+1]-=dt*28;a[o+4]-=dt*28;if(a[o+1]<0){a[o+1]+=24;a[o+4]+=24}}rg.attributes.position.needsUpdate=true}
-const dd=Math.min(df,BUILT+.99);civ(df,dt,tm,night,day);
+const dd=df+20;civ(R(df),dt,tm,night,day,df);
 rabbits.forEach((r,i)=>r.update(dt,tm,night,dd>=6+i*2.5,rabbits));humans.forEach((p,i)=>p.update(dt,tm,night,dd>=38+i*1.3&&i<POP,humans.filter(q=>q.m.visible)));
-birds.forEach((b,i)=>{const u=b.userData,a=u.a+tm*u.v,s=u.v>0?1:-1;b.visible=dd>=9+i*.8&&!(ra>.5);b.position.set(u.cx+Math.cos(a)*u.R,u.h+Math.sin(tm*.7+i)*.8,u.cz+Math.sin(a)*u.R);b.rotation.y=Math.atan2(-Math.sin(a)*s,Math.cos(a)*s);const f=Math.sin(tm*12+i)*.7;u.w1.rotation.z=f;u.w2.rotation.z=-f});
-fish.forEach((f,i)=>{const u=f.userData,a=u.a+tm*u.v/Math.max(1,u.R*.12),s=u.v>0?1:-1;f.visible=dd>=15+i*.7;f.position.set(u.cx+Math.cos(a)*u.R,.02+Math.sin(tm*1.3+i)*.2,u.cz+Math.sin(a)*u.R);f.rotation.y=Math.atan2(-Math.cos(a)*s,-Math.sin(a)*s);f.rotation.z=Math.sin(tm*6+i)*.1});
+birds.forEach((b,i)=>{const u=b.userData,a=u.a+tm*u.v,s=u.v>0?1:-1;b.visible=df>=17+i*1.5&&!(ra>.5);b.position.set(u.cx+Math.cos(a)*u.R,u.h+Math.sin(tm*.7+i)*.8,u.cz+Math.sin(a)*u.R);b.rotation.y=Math.atan2(-Math.sin(a)*s,Math.cos(a)*s);const f=Math.sin(tm*12+i)*.7;u.w1.rotation.z=f;u.w2.rotation.z=-f});
+fish.forEach((f,i)=>{const u=f.userData,a=u.a+tm*u.v/Math.max(1,u.R*.12),s=u.v>0?1:-1;f.visible=df>=47+i*.7;f.position.set(u.cx+Math.cos(a)*u.R,.02+Math.sin(tm*1.3+i)*.2,u.cz+Math.sin(a)*u.R);f.rotation.y=Math.atan2(-Math.cos(a)*s,-Math.sin(a)*s);f.rotation.z=Math.sin(tm*6+i)*.1});
 renderer.render(scene,cam)}
 requestAnimationFrame(frame);
 </script></body></html>

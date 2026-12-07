@@ -21,14 +21,14 @@ A história é publicada em blocos, conforme o ano avança.
 | Era | Dias | Situação |
 |---|---|---|
 | 1. Primórdios | 1 a 45 | Pronta: vegetação, animais, primeiros humanos |
-| 2. Era Primitiva | 46 a 100 | Em construção |
-| 3. Primeiras Civilizações | 101 a 165 | Em construção |
-| 4. Era Medieval | 166 a 220 | Em construção |
-| 5. Era Industrial | 221 a 275 | Em construção |
-| 6. Era Tecnológica | 276 a 330 | Em construção |
-| 7. Era do Colapso | 331 a 365 | Em construção |
+| 2. Era Primitiva | 46 a 100 | Primeira versão: fogo, abrigos |
+| 3. Primeiras Civilizações | 101 a 165 | Primeira versão: casas, plantações, caminhos |
+| 4. Era Medieval | 166 a 220 | Primeira versão: torres, castelo, muralhas, barcos |
+| 5. Era Industrial | 221 a 275 | Primeira versão: fábricas, fumaça, postes |
+| 6. Era Tecnológica | 276 a 330 | Primeira versão: arranha-céus, domos, robôs, veículos voadores |
+| 7. Era do Colapso | 331 a 365 | Primeira versão: ruínas, tempestades, o mar sobe, final |
 
-Depois do dia 45 a ilha continua como está, com a era marcada como "em construção", até o próximo bloco ser publicado.
+Todas as eras têm uma primeira versão, com modelos simples que serão refinados.
 
 ## Usar no navegador
 
@@ -107,4 +107,4 @@ gadget/Civilizacao365.vbs   abre o gadget sem janela de terminal
 - O app precisa de internet para carregar o Three.js e a fonte.
 - A janela transparente do gadget não pode ser redimensionada (limitação do Windows).
 - O dia, a hora e o progresso salvo ficam no navegador do próprio computador.
-- Só a Era 1 está pronta.
+- As Eras 2 a 7 são primeiras versões, ainda sem trilhos, pontes, batalhas e outros detalhes.

@@ -30,11 +30,11 @@ A história é publicada em blocos, conforme o ano avança.
 | Impérios e Descobertas | 213 a 244 | Primeira versão: templo, exércitos, forjas, biblioteca, observatório, batalha, navios comerciais |
 | Era Medieval | 245 a 274 | Primeira versão: castelos, muralhas, universidade, cerco ao castelo, epidemia, galeões |
 | Revoluções e Industrialização | 275 a 305 | Primeira versão: fábricas, fumaça, ferrovia com trem, carros, postes do telégrafo, navios a vapor |
-| Mundo Moderno | 306 a 335 | A fazer: guerras mundiais, espaço, internet |
-| Futuro e Guerra dos Robôs | 336 a 364 | Versão provisória: arranha-céus, robôs, veículos voadores, ruínas |
-| O Fim | 365 | Versão provisória |
+| Mundo Moderno | 306 a 335 | Primeira versão: aviões, duas guerras mundiais, usina nuclear, foguete e satélite, internet |
+| Futuro e Guerra dos Robôs | 336 a 364 | Primeira versão: arranha-céus, drones, robôs, centros de dados, guerra dos robôs, apagão |
+| O Fim | 365 | Primeira versão: destruição, tela escurece, ilha vazia e silenciosa, retrospectiva |
 
-O calendário segue o arquivo de 365 acontecimentos, um por dia. Cada mês é publicado antes de começar. Hoje os eventos escritos no app vão do dia 1 ao 305.
+O calendário segue o arquivo de 365 acontecimentos, um por dia. Cada mês é publicado antes de começar. Hoje os eventos escritos no app vão do dia 1 ao 365.
 
 ## Usar no navegador
 

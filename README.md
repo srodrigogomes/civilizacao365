@@ -26,15 +26,15 @@ A história é publicada em blocos, conforme o ano avança.
 | A Grande Extinção | 91 a 120 | Primeira versão: asteroide, impacto, incêndios, cinzas |
 | Ascensão dos Mamíferos | 121 a 151 | Primeira versão: cavalos, cervos, felinos, ancestrais de elefante, primatas, savana |
 | Primeiros Humanos | 152 a 181 | Primeira versão: acampamentos, rituais, enterros, canoas |
-| Nascimento da Civilização | 182 a 212 | Versão provisória: aldeias e plantações |
-| Impérios e Descobertas | 213 a 244 | Versão provisória: torres, castelo, muralhas |
+| Nascimento da Civilização | 182 a 212 | Primeira versão: aldeias, plantações, currais com rebanhos, cerâmica, irrigação, paliçada |
+| Impérios e Descobertas | 213 a 244 | Primeira versão: templo, exércitos, forjas, biblioteca, observatório, batalha, navios comerciais |
 | Era Medieval | 245 a 274 | Versão provisória: barcos, mercados |
 | Revoluções e Industrialização | 275 a 305 | Versão provisória: fábricas, fumaça, postes |
 | Mundo Moderno | 306 a 335 | A fazer: guerras mundiais, espaço, internet |
 | Futuro e Guerra dos Robôs | 336 a 364 | Versão provisória: arranha-céus, robôs, veículos voadores, ruínas |
 | O Fim | 365 | Versão provisória |
 
-O calendário segue o arquivo de 365 acontecimentos, um por dia. Cada mês é publicado antes de começar. Hoje os eventos escritos no app vão do dia 1 ao 181.
+O calendário segue o arquivo de 365 acontecimentos, um por dia. Cada mês é publicado antes de começar. Hoje os eventos escritos no app vão do dia 1 ao 244.
 
 ## Usar no navegador
 

@@ -28,13 +28,13 @@ A história é publicada em blocos, conforme o ano avança.
 | Primeiros Humanos | 152 a 181 | Primeira versão: acampamentos, rituais, enterros, canoas |
 | Nascimento da Civilização | 182 a 212 | Primeira versão: aldeias, plantações, currais com rebanhos, cerâmica, irrigação, paliçada |
 | Impérios e Descobertas | 213 a 244 | Primeira versão: templo, exércitos, forjas, biblioteca, observatório, batalha, navios comerciais |
-| Era Medieval | 245 a 274 | Versão provisória: barcos, mercados |
-| Revoluções e Industrialização | 275 a 305 | Versão provisória: fábricas, fumaça, postes |
+| Era Medieval | 245 a 274 | Primeira versão: castelos, muralhas, universidade, cerco ao castelo, epidemia, galeões |
+| Revoluções e Industrialização | 275 a 305 | Primeira versão: fábricas, fumaça, ferrovia com trem, carros, postes do telégrafo, navios a vapor |
 | Mundo Moderno | 306 a 335 | A fazer: guerras mundiais, espaço, internet |
 | Futuro e Guerra dos Robôs | 336 a 364 | Versão provisória: arranha-céus, robôs, veículos voadores, ruínas |
 | O Fim | 365 | Versão provisória |
 
-O calendário segue o arquivo de 365 acontecimentos, um por dia. Cada mês é publicado antes de começar. Hoje os eventos escritos no app vão do dia 1 ao 244.
+O calendário segue o arquivo de 365 acontecimentos, um por dia. Cada mês é publicado antes de começar. Hoje os eventos escritos no app vão do dia 1 ao 305.
 
 ## Usar no navegador
 
